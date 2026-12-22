@@ -1,0 +1,35 @@
+#include <string>
+#include <string_view>
+#include <utility>
+
+using namespace std;
+
+class Solution {
+public:
+    string reverseVowels(string s) {
+        int l = 0;
+        int r = static_cast<int>(s.size()) - 1;
+
+        while (l < r) {
+            while (l < r && !isVowel(s[l])) {
+                ++l;
+            }
+            while (l < r && !isVowel(s[r])) {
+                --r;
+            }
+            if (l < r) {
+                swap(s[l], s[r]);
+                ++l;
+                --r;
+            }
+        }
+
+        return s;
+    }
+
+private:
+    bool isVowel(char c) {
+        static constexpr string_view kVowels = "aeiouAEIOU";
+        return kVowels.find(c) != string_view::npos;
+    }
+};
